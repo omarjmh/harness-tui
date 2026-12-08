@@ -482,7 +482,18 @@ export class HarnessRenderer {
       titleStyle: frame.styles.style({ fg: C.muted }),
     });
     const pad = inset(inner, [0, 1]);
-    if (pad.columns < 16 || pad.rows < 5 || !sess || visible.length === 0) return;
+    if (pad.columns < 16 || pad.rows < 5) return;
+    if (!sess || visible.length === 0) {
+      text(
+        frame,
+        pad.x,
+        pad.y + Math.floor(pad.rows / 2),
+        truncate("No ~/.claude or ~/.codex JSONL logs found yet.", pad.columns),
+        { fg: C.muted },
+        pad,
+      );
+      return;
+    }
 
     const axisW = 6;
     const plotRect: Rect = {

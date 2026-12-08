@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Multi-harness local coding agent profiler (Claude Code + Codex) built with tui-sdk and scriptc",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "node src/app.ts",
     "replay": "node src/app.ts --replay --public",

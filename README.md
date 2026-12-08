@@ -16,14 +16,22 @@ Scans `~/.claude/projects/**/*.jsonl` and `~/.codex/sessions/**/*.jsonl` directl
 
 ## Run & Build
 
+**Requirements:** Node.js 24+ (for direct TypeScript execution via `npm run dev`). Native binary compilation (`npm run build` via `scriptc`) also requires `clang` (macOS Xcode CLT or `apt install clang lld` on Linux).
+
 ```bash
+git clone https://github.com/omarjmh/harness-tui.git
+cd harness-tui
 npm install
-npm install-scripts approve scriptc
-npm run build         # compiles standalone native ./harness binary
-./harness             # scan local Claude Code + Codex logs
+npm run dev           # run directly on Node 24+
+
+# Optional: compile to a standalone ~1.6 MB native binary
+npm run build         # if npm 11 prompts for scriptc postinstall: npm install-scripts approve scriptc
+./harness             # scan local Claude Code + Codex logs (~/.claude, ~/.codex)
 ./harness --public    # anonymize project folder names
 ./harness --replay    # replay selected session turn-by-turn
 ```
+
+Respects `CLAUDE_CONFIG_DIR` and `CODEX_HOME` if set. Works with Claude Code only, Codex only, or both.
 
 ## Controls
 

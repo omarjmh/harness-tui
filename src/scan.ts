@@ -31,7 +31,7 @@ function collectJsonl(dir: string, harness: HarnessKind, maxDepth: number, out: 
       const st = statSync(full);
       if (st.isDirectory()) {
         collectJsonl(full, harness, maxDepth - 1, out);
-      } else if (st.isFile() && name.endsWith(".jsonl") && st.size > 512) {
+      } else if (st.isFile() && name.endsWith(".jsonl") && st.size > 512 && st.size < 80 * 1024 * 1024) {
         out.push({ path: full, mtimeMs: st.mtimeMs, size: st.size, harness });
       }
     } catch {
@@ -312,11 +312,13 @@ function parseCodexFile(
 export function scanLocalHarnesses(maxPerHarness = 60): ScanResult {
   const t0 = Date.now();
   const home = homedir();
+  const claudeBase = process.env.CLAUDE_CONFIG_DIR || join(home, ".claude");
+  const codexBase = process.env.CODEX_HOME || join(home, ".codex");
   const claudeFiles: FileEntry[] = [];
   const codexFiles: FileEntry[] = [];
 
-  collectJsonl(join(home, ".claude", "projects"), "claude", 2, claudeFiles);
-  collectJsonl(join(home, ".codex", "sessions"), "codex", 4, codexFiles);
+  collectJsonl(join(claudeBase, "projects"), "claude", 2, claudeFiles);
+  collectJsonl(join(codexBase, "sessions"), "codex", 4, codexFiles);
 
   claudeFiles.sort((a, b) => b.mtimeMs - a.mtimeMs);
   codexFiles.sort((a, b) => b.mtimeMs - a.mtimeMs);
