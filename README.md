@@ -2,6 +2,8 @@
 
 A fast, zero-dependency, local-only terminal profiler for **Claude Code** and **Codex** sessions—written in TypeScript with [`tui`](https://tui-sdk.dev) and compiled to a single **1.6 MB** native binary with `scriptc`.
 
+![harness-tui demo](docs/demo.gif)
+
 Scans `~/.claude/projects/**/*.jsonl` and `~/.codex/sessions/**/*.jsonl` directly on disk (no API keys, no background daemon, zero network calls).
 
 ## What it shows
