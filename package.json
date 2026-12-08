@@ -1,0 +1,21 @@
+{
+  "name": "harness-tui",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Multi-harness local coding agent profiler (Claude Code + Codex) built with tui-sdk and scriptc",
+  "scripts": {
+    "dev": "node src/app.ts",
+    "replay": "node src/app.ts --replay --public",
+    "build": "scriptc build src/app.ts -o ./harness",
+    "test": "node test/verify.ts"
+  },
+  "dependencies": {
+    "tui": "^0.4.1"
+  },
+  "devDependencies": {
+    "scriptc": "^0.5.2"
+  },
+  "allowScripts": {
+    "scriptc@0.5.2": true
+  }
+}
